@@ -1,4 +1,4 @@
-name: Build Windows, Android, and Mac Apps
+name: Build Windows and Android Apps
 
 on: [push]
 
@@ -17,22 +17,6 @@ jobs:
           name: Windows-App-EXE
           path: dist/*.exe
 
-  build-mac:
-    runs-on: macos-latest
-    env:
-      CSC_IDENTITY_AUTO_DISCOVERY: false
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build-mac
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Mac-App-Apple
-          path: dist/*.zip
-
   build-android:
     runs-on: ubuntu-latest
     steps:
@@ -43,7 +27,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Setup Capacitor Android
         run: |
           mkdir www
