@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZoomPro Free</title>
+    <script src='https://jit.si'></script>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #141414; color: white; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        #home-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 20px; text-align: center; }
+        .logo { font-size: 36px; font-weight: bold; color: #2D8CFF; margin-bottom: 8px; }
+        .subtitle { color: #aaa; margin-bottom: 20px; font-size: 14px; }
+        .badge { background: #1e4620; color: #4caf50; padding: 6px 14px; border-radius: 20px; font-size: 12px; margin-bottom: 25px; }
+        .card { background: #222; padding: 25px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+        input { width: 100%; padding: 14px; margin-bottom: 15px; border-radius: 10px; border: 1px solid #444; background: #2d2d2d; color: white; font-size: 15px; text-align: center; }
+        input:focus { outline: none; border-color: #2D8CFF; }
+        .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; transition: 0.2s; }
+        .btn-primary { background-color: #2D8CFF; color: white; }
+        .btn-primary:hover { background-color: #1a73e8; }
+        .btn-secondary { background-color: #3a3a3a; color: white; }
+        .btn-secondary:hover { background-color: #4a4a4a; }
+        #meeting-screen { display: none; width: 100%; height: 100%; flex-direction: column; position: relative; }
+        #share-status-bar { display: none; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 30; background: #1e1e1e; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.6); border: 1px solid #333; }
+        .share-green { background: #2e7d32; color: white; padding: 6px 14px; font-size: 13px; font-weight: bold; display: inline-block; }
+        .share-red { background: #d32f2f; color: white; border: none; padding: 6px 14px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        #top-bar { background: #111; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; z-index: 20; }
+        #room-info { font-size: 13px; color: #ccc; }
+        .host-tag { background: #ff9800; color: #000; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; margin-left: 8px; display: none; }
+        #leave-btn { background: #e53935; color: white; border: none; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        #workspace { flex: 1; position: relative; width: 100%; height: 100%; display: flex; }
+        #jitsi-container { flex: 1; height: 100%; position: relative; z-index: 1; }
+        #annotate-layer { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: transparent; z-index: 15; cursor: crosshair; }
+        #annotate-layer.whiteboard-bg { background-color: #ffffff; }
+        canvas { display: block; width: 100%; height: 100%; }
+        #side-pen-toolbar { display: none; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: #1f1f1f; padding: 10px 8px; border-radius: 14px; border: 1px solid #444; z-index: 25; flex-direction: column; gap: 10px; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.7); }
+        .color-dot { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid white; transition: 0.2s; }
+        .color-dot:hover { transform: scale(1.15); }
+        .side-btn { background: #2d2d2d; color: white; border: none; padding: 8px; border-radius: 8px; cursor: pointer; font-size: 12px; width: 42px; text-align: center; transition: 0.2s; }
+        .side-btn:hover { background: #3d3d3d; }
+        .side-btn.active { background: #2D8CFF; }
+        #active-speaker-box { position: absolute; bottom: 15px; right: 15px; background: rgba(20, 20, 20, 0.85); border: 1px solid #444; padding: 8px 14px; border-radius: 10px; z-index: 22; font-size: 13px; color: #4caf50; display: flex; align-items: center; gap: 8px; }
+        .pulse-dot { width: 10px; height: 10px; background: #4caf50; border-radius: 50%; }
+        #participants-panel { display: none; width: 270px; background: #1e1e1e; border-right: 1px solid #333; z-index: 26; flex-direction: column; padding: 15px; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #333; margin-bottom: 12px; font-weight: bold; }
+        .close-panel { background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; }
+        #participants-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .participant-item { display: flex; align-items: center; gap: 10px; background: #2a2a2a; padding: 10px; border-radius: 10px; }
+        .avatar-circle { width: 36px; height: 36px; border-radius: 50%; background: #2D8CFF; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 17px; flex-shrink: 0; }
+        .participant-name { font-size: 14px; }
+        #bottom-toolbar { background: #181818; padding: 8px 15px; display: flex; justify-content: center; align-items: center; gap: 12px; border-top: 1px solid #333; z-index: 20; flex-wrap: wrap; }
+        .zoom-btn { background: transparent; color: #ddd; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.2s; }
+        .zoom-btn:hover { background: #2c2c2c; color: white; }
+        .zoom-btn.active { background: #2D8CFF; color: white; }
+        .zoom-btn .icon { font-size: 18px; }
+        .share-green-btn { color: #4caf50 !important; font-weight: bold; }
+        .host-only { display: none; color: #ffb74d !important; }
+    </style>
+</head>
+<body>
+    <div id="home-screen">
+        <div class="logo">ZoomPro Free</div>
+        <div class="subtitle">اجتماعات مفتوحة + مشاركة شاشة + قلم شرح تفاعلي</div>
+        <div class="badge">✓ وقت مفتوح بلا حدود • ✓ مجاني 100%</div>
+        <div class="card">
+            <input type="text" id="user-name" placeholder="اكتب اسمك (مثلاً: مس أمل)">
+            <button class="btn btn-primary" onclick="startNewMeeting()">+ بدء اجتماع جديد (كمضيف Host)</button>
+            <hr style="border-color: #333; margin: 15px 0;">
+            <input type="text" id="room-code" placeholder="أدخل رمز الاجتماع للانضمام">
+            <button class="btn btn-secondary" onclick="joinMeeting()">انضمام لاجتماع</button>
+        </div>
+    </div>
+    <div id="meeting-screen">
+        <div id="top-bar">
+            <div id="room-info">
+                <span id="host-badge" class="host-tag">أنت المضيف (Host)</span>
+                رمز الغرفة: <strong id="display-room-code" style="color:#2D8CFF; user-select: all;"></strong>
+            </div>
+            <button id="leave-btn" onclick="endMeeting()">إنهاء / مغادرة</button>
+        </div>
+        <div id="share-status-bar">
+            <span class="share-green">أنت تشارك شاشتك الآن</span>
+            <button class="share-red" onclick="toggleScreenShare()">Stop Share</button>
+        </div>
+        <div id="workspace">
+            <div id="jitsi-container"></div>
+            <div id="annotate-layer"><canvas id="wb-canvas"></canvas></div>
+            <div id="side-pen-toolbar">
+                <div class="color-dot" style="background: #e53935;" onclick="setColor('#e53935')"></div>
+                <div class="color-dot" style="background: #1e88e5;" onclick="setColor('#1e88e5')"></div>
+                <div class="color-dot" style="background: #43a047;" onclick="setColor('#43a047')"></div>
+                <div class="color-dot" style="background: #000000;" onclick="setColor('#000000')"></div>
+                <hr style="width: 100%; border-color: #444;">
+                <button class="side-btn active" id="btn-pen" onclick="setTool('pen')">✏️</button>
+                <button class="side-btn" id="btn-eraser" onclick="setTool('eraser')">🧽</button>
+                <button class="side-btn" id="btn-bg" onclick="toggleWhiteboardBg()">⬜</button>
+                <hr style="width: 100%; border-color: #444;">
+                <button class="side-btn" onclick="clearMyDrawings()" style="font-size:10px;">مسح لي</button>
+                <button class="side-btn" onclick="clearOthersDrawings()" style="font-size:10px;">للآخرين</button>
+                <button class="side-btn" onclick="clearAllBoard()" style="background:#b71c1c; font-size:10px;">الكل</button>
+            </div>
+            <div id="active-speaker-box">
+                <div class="pulse-dot"></div>
+                <span id="speaker-name">جاهز للتحدث</span>
+            </div>
+            <div id="participants-panel">
+                <div class="panel-header">
+                    <span>المشاركون (<span id="part-count">1</span>)</span>
+                    <button class="close-panel" onclick="toggleParticipants()">✖</button>
+                </div>
+                <div id="participants-list"></div>
+            </div>
+        </div>
+        <div id="bottom-toolbar">
+            <button class="zoom-btn" id="btn-part" onclick="toggleParticipants()"><span class="icon">👥</span><span>المشاركون (<span id="btn-part-count">1</span>)</span></button>
+            <button class="zoom-btn share-green-btn" id="btn-share" onclick="toggleScreenShare()"><span class="icon">⬆️</span><span>مشاركة الشاشة</span></button>
+            <button class="zoom-btn" id="btn-annotate" onclick="toggleAnnotate()"><span class="icon">✏️</span><span>قلم / Annotate</span></button>
+            <button class="zoom-btn host-only" onclick="muteEveryone()"><span class="icon">🔇</span><span>كتم الجميع</span></button>
+            <button class="zoom-btn host-only" onclick="stopVideoEveryone()"><span class="icon">📷</span><span>إغلاق الكاميرا</span></button>
+        </div>
+    </div>
+    <script>
+        let api = null, isHost = false, annotateOpen = false, isWhiteBg = false, isSharing = false, partPanelOpen = false, myDisplayName = '';
+        const avatarColors = ['#2D8CFF', '#e91e63', '#9c27b0', '#009688', '#ff5722', '#3f51b5'];
+        function getInitialLetter(name) { if (!name) return 'م'; const clean = name.replace('مس ', '').replace('أستاذ ', '').trim(); return clean.charAt(0).toUpperCase(); }
+        function getAvatarColor(name) { let hash = 0; for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash); return avatarColors[Math.abs(hash) % avatarColors.length]; }
+        function generateLetterAvatarSVG(name) {
+            const letter = getInitialLetter(name), bgColor = getAvatarColor(name);
+            const svg = `<svg xmlns="http://w3.org" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#1f1f1f"/><circle cx="100" cy="100" r="65" fill="${bgColor}"/><text x="100" y="122" font-family="Tahoma, Arial" font-size="75" font-weight="bold" fill="white" text-anchor="middle">${letter}</text></svg>`;
+            return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+        }
+        const canvas = document.getElementById('wb-canvas'), ctx = canvas.getContext('2d');
+        let painting = false, currentTool = 'pen', currentColor = '#e53935', strokes = [], currentStroke = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight - 105; redrawStrokes(); }
+        window.addEventListener('resize', resizeCanvas);
+        function startNewMeeting() { myDisplayName = document.getElementById('user-name').value.trim() || 'مس أمل'; isHost = true; launchRoom('ZoomPro-' + Math.floor(100000 + Math.random() * 900000), myDisplayName); }
+        function joinMeeting() { myDisplayName = document.getElementById('user-name').value.trim() || 'طالب'; const room = document.getElementById('room-code').value.trim(); if (!room) { alert('من فضلك أدخل رمز الاجتماع أولاً'); return; } isHost = false; launchRoom(room, myDisplayName); }
+        function launchRoom(roomName, userName) {
+            document.getElementById('home-screen').style.display = 'none'; document.getElementById('meeting-screen').style.display = 'flex';
+            document.getElementById('display-room-code').innerText = roomName; document.getElementById('speaker-name').innerText = userName + ' talking';
+            if (isHost) { document.getElementById('host-badge').style.display = 'inline-block'; document.querySelectorAll('.host-only').forEach(el => el.style.display = 'flex'); }
+            api = new JitsiMeetExternalAPI('meet.jit.si', { roomName: roomName, width: '100%', height: '100%', parentNode: document.querySelector('#jitsi-container'), lang: 'ar', userInfo: { displayName: userName }, configOverwrite: { startWithAudioMuted: false, startWithVideoMuted: false, prejoinPageEnabled: false } });
+            const avatarDataUrl = generateLetterAvatarSVG(userName); api.executeCommand('avatarUrl', avatarDataUrl); resizeCanvas();
+            api.addEventListener('participantJoined', updateParticipantsList); api.addEventListener('participantLeft', updateParticipantsList);
+            api.addEventListener('dominantSpeakerChanged', (event) => { const speaker = api.getParticipantsInfo().find(p => p.participantId === event.id); if (speaker && speaker.displayName) document.getElementById('speaker-name').innerText = speaker.displayName + ' talking'; });
+            api.addEventListener('screenSharingStatusChanged', (event) => { isSharing = event.on; document.getElementById('share-status-bar').style.display = isSharing ? 'block' : 'none'; });
+            api.addEventListener('endpointTextMessageReceived', (event) => { const data = JSON.parse(event.data.eventData.text); if (data.type === 'stroke') { strokes.push(data.stroke); redrawStrokes(); } else if (data.type === 'clearAll') { strokes = []; redrawStrokes(); } });
+        }
+        function toggleAnnotate() { annotateOpen = !annotateOpen; document.getElementById('annotate-layer').style.display = annotateOpen ? 'block' : 'none'; document.getElementById('side-pen-toolbar').style.display = annotateOpen ? 'flex' : 'none'; document.getElementById('btn-annotate').classList.toggle('active', annotateOpen); if (annotateOpen) resizeCanvas(); }
+        function toggleWhiteboardBg() { isWhiteBg = !isWhiteBg; document.getElementById('annotate-layer').classList.toggle('whiteboard-bg', isWhiteBg); document.getElementById('btn-bg').classList.toggle('active', isWhiteBg); }
+        function toggleScreenShare() { if (api) api.executeCommand('toggleShareScreen'); }
+        function updateParticipantsList() {
+            if (!api) return; const listContainer = document.getElementById('participants-list'); listContainer.innerHTML = '';
+            const participants = api.getParticipantsInfo(), count = participants.length || 1;
+            document.getElementById('part-count').innerText = count; document.getElementById('btn-part-count').innerText = count;
+            if (participants.length === 0) addParticipantRow(myDisplayName + ' (أنت)'); else participants.forEach(p => addParticipantRow(p.displayName || 'مشارك'));
+        }
+        function addParticipantRow(name) { const item = document.createElement('div'); item.className = 'participant-item'; item.innerHTML = `<div class="avatar-circle" style="background: ${getAvatarColor(name)};">${getInitialLetter(name)}</div><div class="participant-name">${name}</div>`; document.getElementById('participants-list').appendChild(item); }
+        function toggleParticipants() { partPanelOpen = !partPanelOpen; const panel = document.getElementById('participants-panel'); if (partPanelOpen) { updateParticipantsList(); panel.style.display = 'flex'; } else panel.style.display = 'none'; document.getElementById('btn-part').classList.toggle('active', partPanelOpen); }
+        function setColor(color) { currentColor = color; setTool('pen'); }
+        function setTool(tool) { currentTool = tool; document.getElementById('btn-pen').classList.toggle('active', tool === 'pen'); document.getElementById('btn-eraser').classList.toggle('active', tool === 'eraser'); }
+        function getPos(e) { const rect = canvas.getBoundingClientRect(); const clientX = e.touches ? e.touches[0].clientX : e.clientX, clientY = e.touches ? e.touches[0].clientY : e.clientY; return { x: clientX - rect.left, y: clientY - rect.top }; }
+        function startDraw(e) { painting = true; currentStroke = { owner: 'me', tool: currentTool, color: currentColor, points: [getPos(e)] }; }
+        function draw(e) { if (!painting) return; e.preventDefault(); currentStroke.points.push(getPos(e)); drawSegment(currentStroke); }
+        function endDraw() { if (!painting) return; painting = false; strokes.push(currentStroke); if (api) api.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ type: 'stroke', stroke: { ...currentStroke, owner: 'other' } })); }
+        function drawSegment(stroke) {
+            if (stroke.points.length < 2) return; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            if (stroke.tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 25; } else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = stroke.color; ctx.lineWidth = 4; }
+            ctx.beginPath(); const pts = stroke.points; ctx.moveTo(pts[pts.length - 2].x, pts[pts.length - 2].y); ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y); ctx.stroke();
+        }
+        function redrawStrokes() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            strokes.forEach(stroke => {
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                if (stroke.tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 25; } else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = stroke.color; ctx.lineWidth = 4; }
+                ctx.beginPath(); stroke.points.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); }); ctx.stroke();
+            });
+        }
+        function clearMyDrawings() { strokes = strokes.filter(s => s.owner !== 'me'); redrawStrokes(); }
+        function clearOthersDrawings() { strokes = strokes.filter(s => s.owner !== 'other'); redrawStrokes(); }
+        function clearAllBoard() { strokes = []; redrawStrokes(); if (api) api.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ type: 'clearAll' })); }
+        canvas.addEventListener('mousedown', startDraw); canvas.addEventListener('mousemove', draw); canvas.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('touchstart', startDraw, { passive: false }); canvas.addEventListener('touchmove', draw, { passive: false }); canvas.addEventListener('touchend', endDraw);
+        function muteEveryone() { if (api && isHost) { api.executeCommand('muteEveryone'); alert('تم كتم المايك للجميع.'); } }
+        function stopVideoEveryone() { if (api && isHost) { api.executeCommand('muteEveryone', 'video'); alert('تم إغلاق الكاميرا للجميع.'); } }
+        function endMeeting() { if (api) api.dispose(); document.getElementById('meeting-screen').style.display = 'none'; document.getElementById('home-screen').style.display = 'flex'; }
+    </script>
+</body>
+</html>
