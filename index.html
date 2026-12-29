@@ -485,6 +485,29 @@
     </div>
 
     <!-- ربط ملف البرمجة المنفصل -->
+        <!-- نافذة مساعد الذكاء الاصطناعي (AI Companion) -->
+    <div id="ai-drawer" class="bottom-drawer" style="z-index: 250;">
+        <div class="drawer-header">
+            <span>✨ AI Companion (المساعد الذكي)</span>
+            <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+        </div>
+        <div id="ai-chat-box" style="height: 240px; overflow-y: auto; background: #111; padding: 12px; border-radius: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+            <div style="background: #2c2c2e; padding: 10px 14px; border-radius: 12px; align-self: flex-start; max-width: 85%;">
+                أهلاً بك! أنا مساعدك الذكي المجاني. اسألني أي شيء أو اطلب تلخيص الشرح وسأجيبك فوراً.
+            </div>
+        </div>
+        <div style="display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;">
+            <button class="ctrl-mini-btn" onclick="askPresetAI('لخص أهم النقاط في هذا الدرس بشكل مبسط')">📝 تلخيص الدرس</button>
+            <button class="ctrl-mini-btn" onclick="askPresetAI('اكتب 3 أسئلة سريعة لاختبار الفهم')">❓ أسئلة سريعة</button>
+            <button class="ctrl-mini-btn" id="ai-voice-toggle" onclick="toggleAIVoice()" style="background:#0B5CFF;">🔊 النطق الصوتي: مفعّل</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="ai-user-input" class="auth-input" placeholder="اكتب سؤالك للذكاء الاصطناعي..." style="margin:0; direction:rtl; text-align:right;" onkeypress="if(event.key==='Enter') sendToAI()">
+            <button class="w-btn w-btn-blue" style="width: auto; padding: 0 18px; margin:0;" onclick="sendToAI()">إرسال</button>
+        </div>
+    </div>
+
     <script src="app.js"></script>
 </body>
 </html>
+
