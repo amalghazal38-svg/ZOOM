@@ -612,3 +612,55 @@ cd android && chmod +x gradlew && ./gradlew assembleDebug
 with:
 name: Android-App-APK
 path: android/app/build/outputs/apk/debug/app-debug.apk
+// ==========================================
+// مساعد الذكاء الاصطناعي المجاني (AI Companion)
+// ==========================================
+let aiVoiceEnabled = true;
+
+function toggleAIVoice() {
+    aiVoiceEnabled = !aiVoiceEnabled;
+    const btn = document.getElementById('ai-voice-toggle');
+    btn.innerText = aiVoiceEnabled ? '🔊 النطق الصوتي: مفعّل' : '🔇 النطق الصوتي: صامت';
+    btn.style.background = aiVoiceEnabled ? '#0B5CFF' : '#3a3a3c';
+}
+
+function askPresetAI(promptText) {
+    document.getElementById('ai-user-input').value = promptText;
+    sendToAI();
+}
+
+async function sendToAI() {
+    const input = document.getElementById('ai-user-input');
+    const chatBox = document.getElementById('ai-chat-box');
+    const question = input.value.trim();
+    if (!question) return;
+
+    // عرض سؤال المستخدم
+    chatBox.innerHTML += `<div style="background: #0B5CFF; color: white; padding: 10px 14px; border-radius: 12px; align-self: flex-end; max-width: 85%;">${question}</div>`;
+    input.value = '';
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // رسالة انتظار
+    const loadingId = 'ai-load-' + Date.now();
+    chatBox.innerHTML += `<div id="${loadingId}" style="background: #2c2c2e; color: #aaa; padding: 10px 14px; border-radius: 12px; align-self: flex-start;">✨ جاري التفكير...</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    try {
+        const response = await fetch('https://pollinations.ai' + encodeURIComponent('أجب باختصار وباللغة العربية: ' + question));
+        const answer = await response.text();
+        document.getElementById(loadingId).remove();
+
+        chatBox.innerHTML += `<div style="background: #2c2c2e; color: white; padding: 10px 14px; border-radius: 12px; align-self: flex-start; max-width: 85%; line-height: 1.5;">${answer}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        // نطق الإجابة صوتياً إذا كان الصوت مفعلاً
+        if (aiVoiceEnabled && 'speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const speech = new SpeechSynthesisUtterance(answer);
+            speech.lang = 'ar-SA';
+            window.speechSynthesis.speak(speech);
+        }
+    } catch (err) {
+        document.getElementById(loadingId).innerText = 'تعذر الاتصال بالذكاء الاصطناعي، تأكد من الإنترنت.';
+    }
+}
