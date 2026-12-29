@@ -1,4 +1,4 @@
-name: Build Windows and Android Apps
+name: Build Windows and Android Apps with Gold Pro Icon
 
 on: [push]
 
@@ -10,6 +10,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Generate Custom Zoom Pro Icon for Windows
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $bmp = New-Object System.Drawing.Bitmap(256, 256)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.SmoothingMode = 'AntiAlias'
+          $g.TextRenderingHint = 'AntiAlias'
+          $g.Clear([System.Drawing.Color]::Transparent)
+          $blueBrush = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml("#0B5CFF"))
+          $g.FillEllipse($blueBrush, 8, 8, 240, 240)
+          $sf = New-Object System.Drawing.StringFormat
+          $sf.Alignment = 'Center'
+          $sf.LineAlignment = 'Center'
+          $zoomFont = New-Object System.Drawing.Font("Segoe UI", 42, [System.Drawing.FontStyle]::Bold)
+          $whiteBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
+          $g.DrawString("zoom", $zoomFont, $whiteBrush, (New-Object System.Drawing.RectangleF(0, 48, 256, 85)), $sf)
+          $proFont = New-Object System.Drawing.Font("Segoe UI", 34, [System.Drawing.FontStyle]::Bold)
+          $goldBrush = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml("#FFD700"))
+          $g.DrawString("PRO", $proFont, $goldBrush, (New-Object System.Drawing.RectangleF(0, 125, 256, 75)), $sf)
+          $bmp.Save("icon.png", [System.Drawing.Imaging.ImageFormat]::Png)
       - run: npm install
       - run: npm run build-win
       - uses: actions/upload-artifact@v4
@@ -28,13 +49,33 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Setup Capacitor Android
+      - name: Setup Capacitor Android with Gold Pro Icon
         run: |
           mkdir www
-          cp index.html www/index.html
+          cp index.html app.js www/
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init ZoomPro com.zoompro.free --web-dir=www
+          npx cap init "zoom Workplace Pro" com.zoomworkplace.pro --web-dir=www
           npx cap add android
+          pip install pillow || true
+          python3 -c '
+          from PIL import Image, ImageDraw, ImageFont
+          img = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+          draw = ImageDraw.Draw(img)
+          draw.ellipse((16, 16, 496, 496), fill="#0B5CFF")
+          try:
+              f1 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 95)
+              f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 80)
+          except:
+              f1 = ImageFont.load_default()
+              f2 = ImageFont.load_default()
+          draw.text((256, 185), "zoom", fill="white", font=f1, anchor="mm")
+          draw.text((256, 315), "PRO", fill="#FFD700", font=f2, anchor="mm")
+          for folder in ["mipmap-mdpi", "mipmap-hdpi", "mipmap-xhdpi", "mipmap-xxhdpi", "mipmap-xxxhdpi"]:
+              img.save(f"android/app/src/main/res/{folder}/ic_launcher.png")
+              img.save(f"android/app/src/main/res/{folder}/ic_launcher_round.png")
+          ' || true
+          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.RECORD_AUDIO" \/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" \/><uses-permission android:name="android.permission.FOREGROUND_SERVICE" \/><application/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:supportsPictureInPicture="true" android:resizeableActivity="true"/g' android/app/src/main/AndroidManifest.xml
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
