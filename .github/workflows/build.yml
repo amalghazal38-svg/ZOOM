@@ -1,4 +1,4 @@
-name: Build Windows and Android Apps with Gold Pro Icon
+name: Build Auto-Updating Windows and Android Apps
 
 on: [push]
 
@@ -49,12 +49,13 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Setup Capacitor Android with Gold Pro Icon
+      - name: Setup Capacitor Android with Auto-Update URL
         run: |
           mkdir www
           cp index.html app.js www/
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "zoom Workplace Pro" com.zoomworkplace.pro --web-dir=www
+          node -e "const fs=require('fs'); const cfg=JSON.parse(fs.readFileSync('capacitor.config.json')); cfg.server={url:'https://github.io}; fs.writeFileSync('capacitor.config.json',JSON.stringify(cfg));"
           npx cap add android
           pip install pillow || true
           python3 -c '
