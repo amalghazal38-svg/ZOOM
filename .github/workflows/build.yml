@@ -51,11 +51,19 @@ jobs:
           java-version: '21'
       - name: Setup Capacitor Android with Auto-Update URL
         run: |
-          mkdir www
+          mkdir -p www
           cp index.html app.js www/
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "zoom Workplace Pro" com.zoomworkplace.pro --web-dir=www
-          node -e "const fs=require('fs'); const cfg=JSON.parse(fs.readFileSync('capacitor.config.json')); cfg.server={url:'https://github.io}; fs.writeFileSync('capacitor.config.json',JSON.stringify(cfg));"
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.zoomworkplace.pro",
+            "appName": "zoom Workplace Pro",
+            "webDir": "www",
+            "server": {
+              "url": "https://github.io"
+            }
+          }
+          EOF
           npx cap add android
           pip install pillow || true
           python3 -c '
