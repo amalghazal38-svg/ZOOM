@@ -1,10 +1,21 @@
 {
-  "name": "zoompro-free",
+  "name": "zoom-workplace-pro",
   "version": "1.0.0",
+  "description": "Video Conferencing and Whiteboard App",
+  "author": "ZoomWorkplacePro",
   "main": "main.js",
   "scripts": {
-    "build-win": "electron-builder --win nsis",
-    "build-mac": "electron-builder --mac zip"
+    "build-win": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.zoomworkplace.pro",
+    "productName": "zoom Workplace Pro",
+    "files": [
+      "index.html",
+      "app.js",
+      "main.js",
+      "package.json"
+    ]
   },
   "devDependencies": {
     "electron": "^31.0.0",
