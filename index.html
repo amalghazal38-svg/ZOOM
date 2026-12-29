@@ -235,6 +235,25 @@
         </div>
         <div class="tab-bar-top"><div class="tab-single">Meeting</div></div>
         <div class="auth-container">
+                        <!-- الزر الأخضر الصغير العائم (قابل للسحب في أي مكان) -->
+            <button id="floating-pen-btn" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; background: #22c55e; color: white; border: 2px solid white; font-size: 18px; cursor: move; z-index: 26; box-shadow: 0 4px 14px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; touch-action: none;" title="اسحب لتغيير المكان أو اضغط للفتح">✏️</button>
+
+            <!-- شريط أدوات القلم (قابل للسحب من الأعلى) -->
+            <div id="side-pen-toolbar" style="touch-action: none;">
+                <div id="pen-drag-handle" style="color:#94a3b8; font-size:14px; cursor:move; padding:2px 8px; user-select:none;" title="اسحب لتحريك الشريط">⋮⋮</div>
+                <button class="pen-tool-btn active" id="tool-pen" onclick="selectPenTool('pen')">✏️</button>
+                <button class="pen-tool-btn" id="tool-high" onclick="selectPenTool('highlighter')">🖍️</button>
+                <button class="pen-tool-btn" id="tool-spot" onclick="selectPenTool('spotlight')">🎯</button>
+                <button class="pen-tool-btn" id="tool-eraser" onclick="selectPenTool('eraser')">🧽</button>
+                <div class="color-circle" id="active-color-dot" style="background:#e53935;" onclick="toggleStylePopover()"></div>
+                <button class="pen-tool-btn" onclick="undoStroke()">↩️</button>
+                <button class="pen-tool-btn" id="btn-wb-bg" onclick="toggleWhiteboardMode()">⬜</button>
+                <button class="pen-tool-btn" onclick="clearMyDrawings()" style="font-size:11px;">لي</button>
+                <button class="pen-tool-btn" onclick="clearOthersDrawings()" style="font-size:11px;">لهم</button>
+                <button class="pen-tool-btn" onclick="clearAllBoard()" style="color:#ef4444;">🗑️</button>
+                <button class="pen-tool-btn" onclick="closeAnnotate()" style="background:#ef4444; color:white;">✕</button>
+            </div>
+
             <input type="text" id="join-room-input" class="auth-input" placeholder="Meeting ID" oninput="toggleReadyBtn('join-room-input', 'join-submit-btn')">
             <button type="button" id="toggle-link-mode" class="link-toggle" onclick="switchJoinMode()">Join with a personal link name</button>
             <input type="text" id="join-display-name" class="auth-input" placeholder="اسم المستخدم" style="direction: rtl; text-align: right;">
