@@ -9,12 +9,10 @@
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
         body { background-color: #ffffff; color: #111827; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
-        /* 1. شاشة البداية البيضاء */
-        #splash-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; transition: opacity 0.4s ease; }
+        #splash-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; transition: opacity 0.3s ease; }
         .splash-zoom { font-size: 44px; font-weight: 800; color: #0B5CFF; letter-spacing: -1px; line-height: 1; }
         .splash-workplace { font-size: 32px; font-weight: 700; color: #00031F; margin-top: 4px; }
 
-        /* 2. شاشة الترحيب الزرقاء */
         #welcome-screen { display: flex; flex-direction: column; height: 100%; width: 100%; background-color: #0B5CFF; justify-content: space-between; }
         .top-gear { padding: 20px; display: flex; justify-content: flex-end; color: white; font-size: 24px; cursor: pointer; }
         .blue-brand-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding-bottom: 20px; }
@@ -30,7 +28,6 @@
         .w-btn-gray { background-color: #f3f4f6; color: #0B5CFF; }
         .w-btn-gray:hover { background-color: #e5e7eb; }
 
-        /* 3. شاشات التسجيل والانضمام */
         .auth-page { display: none; flex-direction: column; height: 100%; width: 100%; background-color: #ffffff; overflow-y: auto; }
         .auth-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #f1f5f9; }
         .back-arrow { background: none; border: none; font-size: 22px; color: #0B5CFF; cursor: pointer; padding: 4px 8px; }
@@ -54,13 +51,11 @@
         .tab-bar-top { display: flex; justify-content: center; border-bottom: 1px solid #e2e8f0; margin-bottom: 20px; }
         .tab-single { padding: 10px 24px; font-weight: 700; color: #0B5CFF; border-bottom: 2px solid #0B5CFF; font-size: 15px; }
 
-        /* نافذة اختيار الحساب التفاعلية (مثل جوجل) */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); z-index: 600; align-items: center; justify-content: center; padding: 20px; }
         .modal-card { background: white; padding: 24px; border-radius: 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; }
         .saved-acc-item { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; cursor: pointer; text-align: right; transition: 0.2s; }
         .saved-acc-item:hover { background: #f8fafc; border-color: #0B5CFF; }
 
-        /* 4. الواجهة الرئيسية (Home / Chat / More فقط) */
         #app-shell { display: none; flex-direction: column; height: 100%; width: 100%; background-color: #f8fafc; }
         .top-nav-header { background: #ffffff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
         .profile-trigger { display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -69,8 +64,6 @@
         .page-title { font-size: 20px; font-weight: 800; color: #0f172a; }
 
         .tab-content { flex: 1; overflow-y: auto; padding: 16px; max-width: 700px; margin: 0 auto; width: 100%; }
-        
-        /* أزرار Home الخمسة */
         .home-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; text-align: center; }
         .h-action-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
         .h-icon-box { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
@@ -80,31 +73,25 @@
         .date-title { font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
         .no-events { font-size: 13px; color: #94a3b8; }
 
-        /* تبويب Chat */
         .chat-pills { display: flex; gap: 8px; margin-bottom: 16px; }
         .chat-pill { padding: 8px 14px; border-radius: 20px; background: #e2e8f0; color: #334155; font-size: 13px; font-weight: 600; border: none; cursor: pointer; }
         .chat-pill.active { background: #0B5CFF; color: white; }
         .list-row { background: white; padding: 14px 16px; border-radius: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #f1f5f9; cursor: pointer; font-weight: 600; color: #1e293b; }
         .fab-plus { position: fixed; bottom: 80px; left: 24px; width: 54px; height: 54px; border-radius: 50%; background: #0B5CFF; color: white; border: none; font-size: 28px; box-shadow: 0 6px 16px rgba(11,92,255,0.4); cursor: pointer; display: none; align-items: center; justify-content: center; }
 
-        /* تبويب More */
         .more-top-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; text-align: center; }
         .more-tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; background: white; padding: 20px 12px; border-radius: 18px; border: 1px solid #e2e8f0; }
         .tool-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; font-weight: 600; color: #334155; }
         .tool-cell-icon { font-size: 24px; background: #f1f5f9; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
 
-        /* الشريط السفلي (3 تبويبات فقط) */
         .bottom-nav-3 { background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0; }
         .nav-tab-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #64748b; font-size: 12px; font-weight: 600; cursor: pointer; }
         .nav-tab-btn.active { color: #0B5CFF; }
         .nav-tab-btn span:first-child { font-size: 20px; }
 
-        /* 5. شاشة الاجتماع */
         #meeting-screen { display: none; width: 100%; height: 100%; flex-direction: column; position: relative; background-color: #000000; color: white; }
         #meeting-screen.pip-mode { position: fixed; bottom: 20px; right: 20px; width: 220px; height: 150px; border-radius: 16px; overflow: hidden; z-index: 900; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 2px solid #0B5CFF; }
-        #meeting-screen.pip-mode #meeting-top-bar,
-        #meeting-screen.pip-mode #meeting-bottom-bar,
-        #meeting-screen.pip-mode #side-pen-toolbar { display: none !important; }
+        #meeting-screen.pip-mode #meeting-top-bar, #meeting-screen.pip-mode #meeting-bottom-bar, #meeting-screen.pip-mode #side-pen-toolbar { display: none !important; }
         #pip-restore-overlay { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 50; flex-direction: column; justify-content: space-between; padding: 8px; }
         #meeting-screen.pip-mode #pip-restore-overlay { display: flex; }
 
@@ -172,13 +159,11 @@
 </head>
 <body>
 
-    <!-- 1. شاشة البداية البيضاء -->
     <div id="splash-screen">
         <div class="splash-zoom">zoom</div>
         <div class="splash-workplace">Workplace Pro</div>
     </div>
 
-    <!-- 2. شاشة الترحيب الزرقاء -->
     <div id="welcome-screen">
         <div class="top-gear" onclick="showPage('signin-screen')">⚙️</div>
         <div class="blue-brand-area">
@@ -194,7 +179,6 @@
         </div>
     </div>
 
-    <!-- 3. شاشة Sign in -->
     <div id="signin-screen" class="auth-page">
         <div class="auth-header">
             <button class="back-arrow" onclick="showPage('welcome-screen')">←</button>
@@ -205,9 +189,7 @@
             <div class="auth-label">Enter your account</div>
             <input type="text" id="signin-input" class="auth-input" placeholder="Email or phone number" oninput="toggleReadyBtn('signin-input', 'signin-next')">
             <button id="signin-next" class="next-btn" onclick="submitDirectEmail()">Next</button>
-
             <div class="divider-text">OR</div>
-
             <button class="social-btn" onclick="openSocialAccountPicker('Google')">
                 <svg class="brand-svg" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
                 <span>Continue with Google</span>
@@ -231,7 +213,6 @@
         </div>
     </div>
 
-    <!-- 4. شاشة Sign up (Verify your age) -->
     <div id="signup-screen" class="auth-page">
         <div class="auth-header">
             <button class="back-arrow" onclick="showPage('welcome-screen')">←</button>
@@ -246,33 +227,26 @@
         </div>
     </div>
 
-    <!-- 5. شاشة Join a meeting -->
     <div id="join-screen" class="auth-page">
         <div class="auth-header">
             <button class="back-arrow" onclick="showPage('welcome-screen')">←</button>
             <div class="auth-header-title">Join</div>
             <div style="width: 30px;"></div>
         </div>
-        <div class="tab-bar-top">
-            <div class="tab-single">Meeting</div>
-        </div>
+        <div class="tab-bar-top"><div class="tab-single">Meeting</div></div>
         <div class="auth-container">
             <input type="text" id="join-room-input" class="auth-input" placeholder="Meeting ID" oninput="toggleReadyBtn('join-room-input', 'join-submit-btn')">
             <button type="button" id="toggle-link-mode" class="link-toggle" onclick="switchJoinMode()">Join with a personal link name</button>
-            
             <input type="text" id="join-display-name" class="auth-input" placeholder="اسم المستخدم" style="direction: rtl; text-align: right;">
             <button id="join-submit-btn" class="next-btn" onclick="executeJoinFromPage()">Join</button>
         </div>
     </div>
 
-    <!-- نافذة اختيار الحساب التفاعلية (مثل جوجل - تعرض الحسابات المحفوظة أو إضافة حساب جديد) -->
     <div id="social-picker-modal" class="modal-overlay">
         <div class="modal-card">
             <h3 id="picker-provider-title" style="margin-bottom: 6px; color:#111827;">Sign in with Google</h3>
             <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">اختر حساباً محفوظاً أو أدخل حساباً جديداً</p>
-            
             <div id="saved-accounts-list"></div>
-
             <div style="border-top: 1px solid #e2e8f0; padding-top: 14px; margin-top: 8px;">
                 <input type="email" id="new-social-email" class="auth-input" placeholder="أدخل البريد الإلكتروني لحساب جديد">
                 <button class="w-btn w-btn-blue" onclick="startNewUserOnboarding()">متابعة بحساب جديد</button>
@@ -281,28 +255,20 @@
         </div>
     </div>
 
-    <!-- نافذة إكمال بيانات المستخدم الجديد (العمر + الاسم + الصورة الشخصية الاختيارية) -->
     <div id="onboarding-modal" class="modal-overlay">
         <div class="modal-card">
             <h3 style="margin-bottom: 6px; color:#111827;">إكمال بيانات الحساب الجديد</h3>
             <p style="font-size: 12px; color: #64748b; margin-bottom: 16px;">أدخل عمرك واسمك وصورتك الشخصية (اختياري)</p>
-
-            <!-- معاينة الصورة الافتراضية (Silhouette مثل واتساب) -->
             <div id="onboarding-avatar-preview" class="avatar-circle" style="width:76px; height:76px; margin: 0 auto 10px;"></div>
-            <label for="onboarding-photo-input" style="display:inline-block; background:#eef2ff; color:#0B5CFF; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; margin-bottom:14px;">
-                📷 اختيار صورة شخصية (اختياري)
-            </label>
+            <label for="onboarding-photo-input" style="display:inline-block; background:#eef2ff; color:#0B5CFF; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; margin-bottom:14px;">📷 اختيار صورة شخصية (اختياري)</label>
             <input type="file" id="onboarding-photo-input" accept="image/*" style="display:none;" onchange="handleOnboardingPhoto(event)">
-
             <input type="text" id="onboarding-name" class="auth-input" placeholder="الاسم الكامل (مطلوب)" style="direction: rtl; text-align: right;">
             <input type="number" id="onboarding-age" class="auth-input" placeholder="العمر (مثال: 25)" style="direction: rtl; text-align: right;">
-
             <button class="w-btn w-btn-blue" onclick="finishOnboarding()">حفظ البيانات والدخول</button>
             <button style="background:none; border:none; color:#64748b; cursor:pointer;" onclick="document.getElementById('onboarding-modal').style.display='none'">إلغاء</button>
         </div>
     </div>
 
-    <!-- نافذة تعديل الملف الشخصي والصورة من داخل التطبيق -->
     <div id="profile-modal" class="modal-overlay">
         <div class="modal-card">
             <h3 style="margin-bottom: 14px;">إعدادات الحساب والصورة</h3>
@@ -312,17 +278,14 @@
                 <button type="button" onclick="resetToDefaultSilhouette()" style="background:#f1f5f9; color:#475569; border:none; padding:6px 12px; border-radius:16px; font-size:12px; font-weight:600; cursor:pointer;">إزالة الصورة</button>
             </div>
             <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
-            
             <input type="text" id="edit-profile-name" class="auth-input" placeholder="اسم المستخدم" style="direction: rtl; text-align: right;">
             <input type="number" id="edit-profile-age" class="auth-input" placeholder="العمر" style="direction: rtl; text-align: right;">
-            
             <button class="w-btn w-btn-blue" onclick="saveProfileChanges()">حفظ التعديلات</button>
             <button class="w-btn w-btn-gray" style="color:#ef4444;" onclick="logoutAccount()">تبديل الحساب / تسجيل الخروج</button>
             <button style="background:none; border:none; color:#64748b; cursor:pointer;" onclick="document.getElementById('profile-modal').style.display='none'">إغلاق</button>
         </div>
     </div>
 
-    <!-- 6. الواجهة الرئيسية للتطبيق (Home / Chat / More فقط) -->
     <div id="app-shell">
         <div class="top-nav-header">
             <div class="profile-trigger" onclick="openProfileModal()">
@@ -334,31 +297,14 @@
             </div>
         </div>
 
-        <!-- تبويب Home -->
         <div id="tab-home" class="tab-content">
             <div class="home-actions">
-                <div class="h-action-item" onclick="startInstantMeeting()">
-                    <div class="h-icon-box" style="background:#FF742E;">📹</div>
-                    <span class="h-label">Meet</span>
-                </div>
-                <div class="h-action-item" onclick="showPage('join-screen')">
-                    <div class="h-icon-box" style="background:#0B5CFF;">➕</div>
-                    <span class="h-label">Join</span>
-                </div>
-                <div class="h-action-item" onclick="scheduleNewEvent()">
-                    <div class="h-icon-box" style="background:#0B5CFF;">📅</div>
-                    <span class="h-label">Schedule</span>
-                </div>
-                <div class="h-action-item" onclick="startInstantMeeting(true)">
-                    <div class="h-icon-box" style="background:#0B5CFF;">⬆️</div>
-                    <span class="h-label">Share</span>
-                </div>
-                <div class="h-action-item" onclick="openQuickNote()">
-                    <div class="h-icon-box" style="background:#0B5CFF;">📝</div>
-                    <span class="h-label">My Notes</span>
-                </div>
+                <div class="h-action-item" onclick="startInstantMeeting()"><div class="h-icon-box" style="background:#FF742E;">📹</div><span class="h-label">Meet</span></div>
+                <div class="h-action-item" onclick="showPage('join-screen')"><div class="h-icon-box" style="background:#0B5CFF;">➕</div><span class="h-label">Join</span></div>
+                <div class="h-action-item" onclick="scheduleNewEvent()"><div class="h-icon-box" style="background:#0B5CFF;">📅</div><span class="h-label">Schedule</span></div>
+                <div class="h-action-item" onclick="startInstantMeeting(true)"><div class="h-icon-box" style="background:#0B5CFF;">⬆️</div><span class="h-label">Share</span></div>
+                <div class="h-action-item" onclick="openQuickNote()"><div class="h-icon-box" style="background:#0B5CFF;">📝</div><span class="h-label">My Notes</span></div>
             </div>
-
             <div id="schedule-list">
                 <div class="date-row"><div class="date-title">الأربعاء، ٢٣ ديسمبر</div><div class="no-events">No events</div></div>
                 <div class="date-row"><div class="date-title">الخميس، ٢٤ ديسمبر</div><div class="no-events">No events</div></div>
@@ -369,7 +315,6 @@
             </div>
         </div>
 
-        <!-- تبويب Chat -->
         <div id="tab-chat" class="tab-content" style="display:none;">
             <div class="chat-pills">
                 <button class="chat-pill active">Meeting chats</button>
@@ -388,7 +333,6 @@
             <button class="fab-plus" id="chat-fab" onclick="openQuickNote()">+</button>
         </div>
 
-        <!-- تبويب More -->
         <div id="tab-more" class="tab-content" style="display:none;">
             <div class="more-top-grid">
                 <div class="tool-cell"><div class="tool-cell-icon" style="color:#0B5CFF;">👤</div><span>My files</span></div>
@@ -396,7 +340,6 @@
                 <div class="tool-cell"><div class="tool-cell-icon" style="color:#e11d48;">🎬</div><span>Recordings</span></div>
                 <div class="tool-cell"><div class="tool-cell-icon" style="color:#f59e0b;">📂</div><span>Shared folder</span></div>
             </div>
-
             <div class="more-tools-grid">
                 <div class="tool-cell" onclick="scheduleNewEvent()"><div class="tool-cell-icon">📅</div><span>Calendar</span></div>
                 <div class="tool-cell"><div class="tool-cell-icon">☑️</div><span>Tasks</span></div>
@@ -414,7 +357,6 @@
             </div>
         </div>
 
-        <!-- الشريط السفلي (3 تبويبات فقط) -->
         <div class="bottom-nav-3">
             <button class="nav-tab-btn active" id="nav-home" onclick="switchMainTab('home')"><span>🏠</span><span>Home</span></button>
             <button class="nav-tab-btn" id="nav-chat" onclick="switchMainTab('chat')"><span>💬</span><span>Chat</span></button>
@@ -422,7 +364,6 @@
         </div>
     </div>
 
-    <!-- 7. شاشة الاجتماع -->
     <div id="meeting-screen">
         <div id="pip-restore-overlay" onclick="togglePiP()">
             <div style="font-size:11px; background:rgba(0,0,0,0.7); padding:3px 8px; border-radius:6px; align-self:flex-start;">اجتماع نشط</div>
@@ -432,9 +373,7 @@
         <div id="meeting-top-bar">
             <div class="top-left-controls">
                 <button class="icon-action" onclick="togglePiP()" title="تصغير النافذة">↙↗</button>
-                <div class="room-title-drop" onclick="openDrawer('info-drawer')">
-                    <span id="top-room-title">Meeting</span> <span>⌄</span>
-                </div>
+                <div class="room-title-drop" onclick="openDrawer('info-drawer')"><span id="top-room-title">Meeting</span> <span>⌄</span></div>
             </div>
             <div class="top-left-controls">
                 <button class="icon-action" onclick="openQuickNote()">📝</button>
@@ -450,16 +389,16 @@
             </div>
 
             <div id="side-pen-toolbar">
-                <button class="pen-tool-btn active" id="tool-pen" onclick="selectPenTool('pen')" title="قلم">✏️</button>
-                <button class="pen-tool-btn" id="tool-high" onclick="selectPenTool('highlighter')" title="تظليل">🖍️</button>
-                <button class="pen-tool-btn" id="tool-spot" onclick="selectPenTool('spotlight')" title="مؤشر الليزر">🎯</button>
-                <button class="pen-tool-btn" id="tool-eraser" onclick="selectPenTool('eraser')" title="ممحاة">🧽</button>
-                <div class="color-circle" id="active-color-dot" style="background:#e53935;" onclick="toggleStylePopover()" title="اللون وسمك الخط"></div>
-                <button class="pen-tool-btn" onclick="undoStroke()" title="تراجع">↩️</button>
-                <button class="pen-tool-btn" id="btn-wb-bg" onclick="toggleWhiteboardMode()" title="سبورة بيضاء">⬜</button>
-                <button class="pen-tool-btn" onclick="clearMyDrawings()" title="مسح كتاباتي" style="font-size:11px;">لي</button>
-                <button class="pen-tool-btn" onclick="clearOthersDrawings()" title="مسح كتابات الآخرين" style="font-size:11px;">لهم</button>
-                <button class="pen-tool-btn" onclick="clearAllBoard()" title="مسح الجميع" style="color:#ef4444;">🗑️</button>
+                <button class="pen-tool-btn active" id="tool-pen" onclick="selectPenTool('pen')">✏️</button>
+                <button class="pen-tool-btn" id="tool-high" onclick="selectPenTool('highlighter')">🖍️</button>
+                <button class="pen-tool-btn" id="tool-spot" onclick="selectPenTool('spotlight')">🎯</button>
+                <button class="pen-tool-btn" id="tool-eraser" onclick="selectPenTool('eraser')">🧽</button>
+                <div class="color-circle" id="active-color-dot" style="background:#e53935;" onclick="toggleStylePopover()"></div>
+                <button class="pen-tool-btn" onclick="undoStroke()">↩️</button>
+                <button class="pen-tool-btn" id="btn-wb-bg" onclick="toggleWhiteboardMode()">⬜</button>
+                <button class="pen-tool-btn" onclick="clearMyDrawings()" style="font-size:11px;">لي</button>
+                <button class="pen-tool-btn" onclick="clearOthersDrawings()" style="font-size:11px;">لهم</button>
+                <button class="pen-tool-btn" onclick="clearAllBoard()" style="color:#ef4444;">🗑️</button>
                 <button class="pen-tool-btn" onclick="closeAnnotate()" style="background:#ef4444; color:white;">✕</button>
             </div>
 
@@ -483,26 +422,20 @@
         </div>
 
         <div id="meeting-bottom-bar">
-            <button class="m-btn" onclick="toggleAudio()"><span class="m-icon" id="mic-icon">🎙️</span><span id="mic-text">Mute</span></button>
-            <button class="m-btn" onclick="toggleVideo()"><span class="m-icon" id="vid-icon">📷</span><span id="vid-text">Start video</span></button>
+            <button class="m-btn" onclick="toggleAudio()"><span class="m-icon">🎙️</span><span>Mute</span></button>
+            <button class="m-btn" onclick="toggleVideo()"><span class="m-icon">📷</span><span>Start video</span></button>
             <button class="m-btn" onclick="toggleChat()"><span class="m-icon">💬</span><span>Chat</span></button>
-            
             <button class="m-btn desktop-expanded-btn" onclick="openParticipantsDrawer()"><span class="m-icon">👥</span><span>Participants</span></button>
             <button class="m-btn desktop-expanded-btn" style="color:#4ade80;" onclick="openDrawer('share-drawer')"><span class="m-icon">⬆️</span><span>Share</span></button>
             <button class="m-btn desktop-expanded-btn" onclick="openAnnotate(true)"><span class="m-icon">⬜</span><span>Whiteboard</span></button>
             <button class="m-btn desktop-expanded-btn" onclick="openAnnotate(false)"><span class="m-icon">✏️</span><span>Annotate</span></button>
-
             <button class="m-btn" onclick="openDrawer('more-drawer')"><span class="m-icon">•••</span><span>More</span></button>
             <button class="m-btn end-btn" onclick="leaveMeeting()"><span class="m-icon">✕</span><span>End</span></button>
         </div>
     </div>
 
-    <!-- قائمة More -->
     <div id="more-drawer" class="bottom-drawer">
-        <div class="drawer-header">
-            <span>خيارات الاجتماع</span>
-            <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
-        </div>
+        <div class="drawer-header"><span>خيارات الاجتماع</span><button class="drawer-close" onclick="closeAllDrawers()">✕</button></div>
         <div class="reactions-bar">
             <button class="raise-hand-pill" onclick="raiseHand()">✋ Raise hand</button>
             <button class="emoji-btn" onclick="sendReaction('🎉')">🎉</button>
@@ -519,12 +452,8 @@
         </div>
     </div>
 
-    <!-- قائمة المشاركين والتحكم الكامل للمضيف -->
     <div id="participants-drawer" class="bottom-drawer">
-        <div class="drawer-header">
-            <span>Participants (<span id="drawer-part-count">1</span>)</span>
-            <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
-        </div>
+        <div class="drawer-header"><span>Participants (<span id="drawer-part-count">1</span>)</span><button class="drawer-close" onclick="closeAllDrawers()">✕</button></div>
         <div id="drawer-part-list"></div>
         <div style="display:flex; gap:10px; margin-top:16px;">
             <button class="w-btn w-btn-gray" style="margin:0;" onclick="copyRoomLink()">Invite (نسخ الرمز)</button>
@@ -532,12 +461,8 @@
         </div>
     </div>
 
-    <!-- قائمة Share -->
     <div id="share-drawer" class="bottom-drawer">
-        <div class="drawer-header">
-            <span>Share</span>
-            <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
-        </div>
+        <div class="drawer-header"><span>Share</span><button class="drawer-close" onclick="closeAllDrawers()">✕</button></div>
         <button class="w-btn" style="background:#16a34a; color:white; margin-bottom:14px;" onclick="triggerScreenShare()">⬆️ Screen (مشاركة الشاشة)</button>
         <div class="share-option-row" onclick="openAnnotate(true)"><span>⬜</span><span>Zoom Whiteboards</span></div>
         <div class="share-option-row" onclick="shareDocumentFile()"><span>🖼️</span><span>Photos / Image from file</span></div>
@@ -546,645 +471,20 @@
         <input type="file" id="share-file-picker" style="display:none;" onchange="previewSharedFile(event)">
     </div>
 
-    <!-- قائمة Meeting info -->
     <div id="info-drawer" class="bottom-drawer">
-        <div class="drawer-header">
-            <span>Meeting info</span>
-            <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
-        </div>
+        <div class="drawer-header"><span>Meeting info</span><button class="drawer-close" onclick="closeAllDrawers()">✕</button></div>
         <p style="margin-bottom:10px; color:#ccc;">Meeting ID: <strong id="info-room-id" style="color:#0B5CFF;"></strong></p>
         <p style="margin-bottom:16px; color:#ccc;">Host: <strong id="info-host-name"></strong></p>
         <button class="w-btn w-btn-blue" onclick="copyRoomLink()">نسخ رمز الاجتماع للمشاركة</button>
     </div>
 
-    <!-- قائمة Settings -->
     <div id="settings-drawer" class="bottom-drawer">
-        <div class="drawer-header">
-            <span>Settings</span>
-            <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
-        </div>
+        <div class="drawer-header"><span>Settings</span><button class="drawer-close" onclick="closeAllDrawers()">✕</button></div>
         <div class="share-option-row" onclick="toggleAudio()"><span>🎙️</span><span>Audio Settings (كتم / تشغيل الصوت)</span></div>
         <div class="share-option-row" onclick="toggleVideo()"><span>📷</span><span>Video & effects (إعدادات الكاميرا)</span></div>
     </div>
 
-    <script>
-        // صورة الشخص الافتراضية (Silhouette بدون ملامح وجه مثل واتساب تماماً)
-        const DEFAULT_SILHOUETTE_SVG = `<svg xmlns="http://w3.org" viewBox="0 0 200 200"><rect width="200" height="200" fill="#cbd5e1"/><circle cx="100" cy="76" r="36" fill="#ffffff"/><path d="M35 185c0-38 29-62 65-62s65 24 65 62" fill="#ffffff"/></svg>`;
-        const DEFAULT_SILHOUETTE_DATA_URL = 'data:image/svg+xml;base64,' + btoa(DEFAULT_SILHOUETTE_SVG);
-
-        // قاعدة بيانات الحسابات المحفوظة محلياً
-        let savedAccounts = JSON.parse(localStorage.getItem('zwp_accounts_db') || '[]');
-        let currentUser = JSON.parse(localStorage.getItem('zwp_active_user') || 'null');
-        let pendingProvider = 'Google';
-        let pendingEmail = '';
-        let pendingPhotoDataUrl = '';
-
-        let isPersonalLinkMode = false;
-        let currentRoomId = '';
-        let isHost = false;
-        let api = null;
-
-        // شاشة البداية
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const splash = document.getElementById('splash-screen');
-                splash.style.opacity = '0';
-                setTimeout(() => {
-                    splash.style.display = 'none';
-                    if (currentUser && currentUser.name) {
-                        enterMainApp();
-                    }
-                }, 400);
-            }, 1800);
-        });
-
-        function showPage(id) {
-            ['welcome-screen', 'signin-screen', 'signup-screen', 'join-screen', 'app-shell', 'meeting-screen'].forEach(p => {
-                document.getElementById(p).style.display = 'none';
-            });
-            document.getElementById(id).style.display = 'flex';
-            if (id === 'join-screen' && currentUser) {
-                document.getElementById('join-display-name').value = currentUser.name;
-            }
-        }
-
-        function toggleReadyBtn(inputId, btnId) {
-            const val = document.getElementById(inputId).value.trim();
-            const btn = document.getElementById(btnId);
-            if (val.length > 0) btn.classList.add('ready');
-            else btn.classList.remove('ready');
-        }
-
-        // التسجيل بالبريد المباشر
-        function submitDirectEmail() {
-            const emailVal = document.getElementById('signin-input').value.trim();
-            if (!emailVal) return;
-            const existing = savedAccounts.find(acc => acc.email.toLowerCase() === emailVal.toLowerCase());
-            if (existing) {
-                loginWithAccount(existing);
-            } else {
-                pendingProvider = 'Email';
-                pendingEmail = emailVal;
-                openOnboardingModal('');
-            }
-        }
-
-        // من شاشة Sign up بعد التحقق من سنة الميلاد
-        function proceedFromSignUpAge() {
-            const year = parseInt(document.getElementById('birth-year-input').value.trim());
-            if (!year || year < 1920 || year > 2025) return;
-            const calculatedAge = new Date().getFullYear() - year;
-            pendingProvider = 'Sign up';
-            pendingEmail = 'user_' + Date.now() + '@account.com';
-            openOnboardingModal(calculatedAge);
-        }
-
-        // فتح نافذة اختيار حساب جوجل أو المنصات (تفاعلية وتحفظ الحسابات)
-        function openSocialAccountPicker(provider) {
-            pendingProvider = provider;
-            document.getElementById('picker-provider-title').innerText = 'Continue with ' + provider;
-            const listDiv = document.getElementById('saved-accounts-list');
-            listDiv.innerHTML = '';
-
-            if (savedAccounts.length > 0) {
-                savedAccounts.forEach((acc, index) => {
-                    const item = document.createElement('div');
-                    item.className = 'saved-acc-item';
-                    const avatarSrc = acc.avatar || DEFAULT_SILHOUETTE_DATA_URL;
-                    item.innerHTML = `
-                        <div class="avatar-circle"><img src="\${avatarSrc}"></div>
-                        <div style="flex:1;">
-                            <div style="font-weight:700; font-size:14px; color:#111827;">\${acc.name}</div>
-                            <div style="font-size:12px; color:#64748b;">
-acc.email ({acc.provider})
-
-`;
-item.onclick = () => {
-closeSocialPicker();
-loginWithAccount(savedAccounts[index]);
-};
-listDiv.appendChild(item);
-});
-}
-    document.getElementById('new-social-email').value = '';
-    document.getElementById('social-picker-modal').style.display = 'flex';
-}
-
-function closeSocialPicker() {
-    document.getElementById('social-picker-modal').style.display = 'none';
-}
-
-// عند إدخال حساب جوجل جديد غير مسجل من قبل
-function startNewUserOnboarding() {
-    const emailInput = document.getElementById('new-social-email').value.trim();
-    if (!emailInput) {
-        alert('من فضلك أدخل البريد الإلكتروني أولاً');
-        return;
-    }
-    closeSocialPicker();
-    const existing = savedAccounts.find(acc => acc.email.toLowerCase() === emailInput.toLowerCase());
-    if (existing) {
-        loginWithAccount(existing);
-    } else {
-        pendingEmail = emailInput;
-        openOnboardingModal('');
-    }
-}
-
-// فتح نموذج إدخال العمر والاسم والصورة الشخصية للمستخدم الجديد
-function openOnboardingModal(prefilledAge) {
-    pendingPhotoDataUrl = '';
-    document.getElementById('onboarding-avatar-preview').innerHTML = DEFAULT_SILHOUETTE_SVG;
-    document.getElementById('onboarding-name').value = '';
-    document.getElementById('onboarding-age').value = prefilledAge || '';
-    document.getElementById('onboarding-modal').style.display = 'flex';
-}
-
-function handleOnboardingPhoto(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        pendingPhotoDataUrl = e.target.result;
-        document.getElementById('onboarding-avatar-preview').innerHTML = `<img src="\${pendingPhotoDataUrl}">`;
-    };
-    reader.readAsDataURL(file);
-}
-
-function finishOnboarding() {
-    const nameVal = document.getElementById('onboarding-name').value.trim();
-    const ageVal = document.getElementById('onboarding-age').value.trim();
-    if (!nameVal) {
-        alert('من فضلك أدخل الاسم الكامل');
-        return;
-    }
-    if (!ageVal) {
-        alert('من فضلك أدخل العمر');
-        return;
-    }
-
-    const newAccount = {
-        id: 'acc_' + Date.now(),
-        name: nameVal,
-        age: ageVal,
-        email: pendingEmail || (nameVal + '@account.com'),
-        provider: pendingProvider,
-        avatar: pendingPhotoDataUrl // إذا لم يختار صورة ستكون فارغة فتظهر صورة الشخص الافتراضية
-    };
-
-    savedAccounts.push(newAccount);
-    localStorage.setItem('zwp_accounts_db', JSON.stringify(savedAccounts));
-    document.getElementById('onboarding-modal').style.display = 'none';
-    loginWithAccount(newAccount);
-}
-
-function loginWithAccount(accountObj) {
-    currentUser = accountObj;
-    localStorage.setItem('zwp_active_user', JSON.stringify(currentUser));
-    enterMainApp();
-}
-
-function enterMainApp() {
-    showPage('app-shell');
-    updateUserAvatarsUI();
-}
-
-function updateUserAvatarsUI() {
-    if (!currentUser) return;
-    const avatarHtml = currentUser.avatar ? `<img src="\${currentUser.avatar}">` : DEFAULT_SILHOUETTE_SVG;
-    document.getElementById('header-avatar').innerHTML = avatarHtml;
-    document.getElementById('profile-preview').innerHTML = avatarHtml;
-    document.getElementById('edit-profile-name').value = currentUser.name;
-    document.getElementById('edit-profile-age').value = currentUser.age || '';
-}
-
-function openProfileModal() {
-    updateUserAvatarsUI();
-    document.getElementById('profile-modal').style.display = 'flex';
-}
-
-function handleAvatarUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        currentUser.avatar = e.target.result;
-        updateUserAvatarsUI();
-    };
-    reader.readAsDataURL(file);
-}
-
-function resetToDefaultSilhouette() {
-    currentUser.avatar = '';
-    updateUserAvatarsUI();
-}
-
-function saveProfileChanges() {
-    const newName = document.getElementById('edit-profile-name').value.trim();
-    const newAge = document.getElementById('edit-profile-age').value.trim();
-    if (newName) currentUser.name = newName;
-    if (newAge) currentUser.age = newAge;
-
-    // تحديث البيانات في قائمة الحسابات المحفوظة أيضاً
-    const idx = savedAccounts.findIndex(a => a.id === currentUser.id);
-    if (idx !== -1) {
-        savedAccounts[idx] = currentUser;
-        localStorage.setItem('zwp_accounts_db', JSON.stringify(savedAccounts));
-    }
-    localStorage.setItem('zwp_active_user', JSON.stringify(currentUser));
-    updateUserAvatarsUI();
-    document.getElementById('profile-modal').style.display = 'none';
-}
-
-function logoutAccount() {
-    localStorage.removeItem('zwp_active_user');
-    currentUser = null;
-    document.getElementById('profile-modal').style.display = 'none';
-    showPage('welcome-screen');
-}
-
-// تبديل التبويبات الثلاثة (Home, Chat, More)
-function switchMainTab(tab) {
-    ['home', 'chat', 'more'].forEach(t => {
-        document.getElementById('tab-' + t).style.display = 'none';
-        document.getElementById('nav-' + t).classList.remove('active');
-    });
-    document.getElementById('tab-' + tab).style.display = 'block';
-    document.getElementById('nav-' + tab).classList.add('active');
-    document.getElementById('header-page-name').innerText = tab.charAt(0).toUpperCase() + tab.slice(1);
-    document.getElementById('chat-fab').style.display = (tab === 'chat') ? 'flex' : 'none';
-}
-
-// شاشة Join
-function switchJoinMode() {
-    isPersonalLinkMode = !isPersonalLinkMode;
-    const input = document.getElementById('join-room-input');
-    const linkBtn = document.getElementById('toggle-link-mode');
-    if (isPersonalLinkMode) {
-        input.placeholder = 'Personal Link Name';
-        linkBtn.innerText = 'Join with Meeting ID';
-    } else {
-        input.placeholder = 'Meeting ID';
-        linkBtn.innerText = 'Join with a personal link name';
-    }
-}
-
-function executeJoinFromPage() {
-    const room = document.getElementById('join-room-input').value.trim();
-    if (!room) return;
-    const userName = document.getElementById('join-display-name').value.trim() || 'مشارك';
-    if (!currentUser) currentUser = { name: userName, avatar: '' };
-    isHost = false;
-    launchMeetingRoom(room, userName);
-}
-
-function startInstantMeeting(autoShare = false, autoWhiteboard = false) {
-    isHost = true;
-    const randomId = 'Meet-' + Math.floor(100000 + Math.random() * 900000);
-    launchMeetingRoom(randomId, currentUser.name, autoShare, autoWhiteboard);
-}
-
-function scheduleNewEvent() {
-    const title = prompt('اكتب عنوان الاجتماع لجدولته اليوم:');
-    if (title) {
-        document.getElementById('today-events').innerHTML = `<div style="background:#eef2ff; color:#0B5CFF; padding:10px; border-radius:10px; font-weight:bold; margin-top:6px;">📅 \${title}</div>`;
-        switchMainTab('home');
-    }
-}
-
-function openQuickNote() {
-    const note = prompt('اكتب ملاحظتك السريعة هنا:');
-    if (note) alert('تم حفظ الملاحظة في My Notes.');
-}
-
-// إرجاع صورة المستخدم داخل الاجتماع (صورته الشخصية إن وجدت، وإلا صورة الشخص الافتراضية مثل واتساب)
-function getMeetingAvatarUrl() {
-    if (currentUser && currentUser.avatar) return currentUser.avatar;
-    return DEFAULT_SILHOUETTE_DATA_URL;
-}
-
-// تشغيل غرفة الاجتماع
-function launchMeetingRoom(roomId, userName, autoShare = false, autoWhiteboard = false) {
-    currentRoomId = roomId;
-    showPage('meeting-screen');
-    document.getElementById('top-room-title').innerText = userName + "'s Meeting";
-    document.getElementById('info-room-id').innerText = roomId;
-    document.getElementById('info-host-name').innerText = isHost ? userName + ' (You)' : 'Host';
-
-    api = new JitsiMeetExternalAPI('meet.jit.si', {
-        roomName: roomId,
-        width: '100%',
-        height: '100%',
-        parentNode: document.querySelector('#jitsi-container'),
-        lang: 'ar',
-        userInfo: { displayName: userName },
-        configOverwrite: {
-            startWithAudioMuted: false,
-            startWithVideoMuted: false,
-            prejoinPageEnabled: false,
-            disableDeepLinking: true
-        },
-        interfaceConfigOverwrite: {
-            TOOLBAR_BUTTONS: [],
-            SHOW_JITSI_WATERMARK: false
-        }
-    });
-
-    api.executeCommand('avatarUrl', getMeetingAvatarUrl());
-    api.executeCommand('setTileView', true);
-    resizeCanvas();
-
-    if (autoShare) setTimeout(() => triggerScreenShare(), 1500);
-    if (autoWhiteboard) setTimeout(() => openAnnotate(true), 1000);
-
-    api.addEventListener('participantJoined', refreshParticipantsUI);
-    api.addEventListener('participantLeft', refreshParticipantsUI);
-    api.addEventListener('screenSharingStatusChanged', (e) => {
-        document.getElementById('workspace').classList.toggle('sharing-active', e.on);
-    });
-
-    api.addEventListener('endpointTextMessageReceived', (event) => {
-        const msg = JSON.parse(event.data.eventData.text);
-        if (msg.type === 'stroke') { strokes.push(msg.stroke); redrawStrokes(); }
-        else if (msg.type === 'clearAll') { strokes = []; redrawStrokes(); }
-        else if (msg.type === 'makeHost' && msg.targetName === userName) {
-            isHost = true;
-            alert('تم منحك صلاحية المضيف (Host) الآن!');
-        } else if (msg.type === 'askUnmute' && msg.targetName === userName) {
-            if (confirm('المضيف يطلب منك فتح المايكروفون، هل توافق؟')) api.executeCommand('toggleAudio');
-        } else if (msg.type === 'askVideo' && msg.targetName === userName) {
-            if (confirm('المضيف يطلب منك تشغيل الكاميرا، هل توافق؟')) api.executeCommand('toggleVideo');
-        }
-    });
-}
-
-function togglePiP() { document.getElementById('meeting-screen').classList.toggle('pip-mode'); }
-function toggleAudio() { if (api) api.executeCommand('toggleAudio'); }
-function toggleVideo() { if (api) api.executeCommand('toggleVideo'); }
-function toggleChat() { if (api) api.executeCommand('toggleChat'); }
-function raiseHand() { if (api) api.executeCommand('toggleRaiseHand'); closeAllDrawers(); }
-function sendReaction(emoji) { alert('تم إرسال التفاعل: ' + emoji); closeAllDrawers(); }
-
-function openDrawer(drawerId) {
-    closeAllDrawers();
-    document.getElementById(drawerId).style.display = 'block';
-}
-function closeAllDrawers() {
-    document.querySelectorAll('.bottom-drawer').forEach(d => d.style.display = 'none');
-}
-
-function openParticipantsDrawer() {
-    refreshParticipantsUI();
-    openDrawer('participants-drawer');
-}
-
-function refreshParticipantsUI() {
-    if (!api) return;
-    const list = document.getElementById('drawer-part-list');
-    list.innerHTML = '';
-    const participants = api.getParticipantsInfo();
-    const count = participants.length || 1;
-    document.getElementById('drawer-part-count').innerText = count;
-    document.getElementById('btn-mute-all').style.display = isHost ? 'block' : 'none';
-
-    if (participants.length === 0) {
-        renderParticipantItem(currentUser.name, true, 'local');
-    } else {
-        participants.forEach((p, idx) => {
-            const name = p.displayName || 'مشارك';
-            const isMe = (idx === 0 && name === currentUser.name);
-            renderParticipantItem(name, isMe, p.participantId);
-        });
-    }
-}
-
-function renderParticipantItem(name, isMe, participantId) {
-    const list = document.getElementById('drawer-part-list');
-    const row = document.createElement('div');
-    row.className = 'part-row';
-    const roleLabel = isMe ? (isHost ? ' (Host, me)' : ' (me)') : '';
-    const avatarContent = (isMe && currentUser.avatar) ? `<img src="\${currentUser.avatar}">` : DEFAULT_SILHOUETTE_SVG;
-    
-    let hostButtons = '';
-    if (isHost && !isMe) {
-        hostButtons = `
-🎙️
-📷
-Make Host
-`;}
-row.innerHTML = `
-${avatarContent}
-name{roleLabel}
-\${hostButtons}
-`;
-list.appendChild(row);
-}
-function hostControlMic(targetName) {
-if (!api || !isHost) return;
-api.executeCommand('muteEveryone');
-api.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ type: 'askUnmute', targetName: targetName }));
-alert('تم كتم الصوت وإرسال طلب التحكم بالمايك إلى ' + targetName);
-}
-function hostControlCam(targetName) {
-if (!api || !isHost) return;
-api.executeCommand('muteEveryone', 'video');
-api.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ type: 'askVideo', targetName: targetName }));
-alert('تم إرسال أمر التحكم بالكاميرا إلى ' + targetName);
-}
-function transferHostTo(targetName) {
-if (!api || !isHost) return;
-if (confirm('هل تريد منح صلاحية المضيف (Host) إلى ' + targetName + '؟')) {
-api.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ type: 'makeHost', targetName: targetName }));
-alert('تم منح صلاحية المضيف إلى ' + targetName);
-}
-}
-function muteAllParticipants() {
-if (api && isHost) {
-api.executeCommand('muteEveryone');
-alert('تم كتم المايك للجميع.');
-}
-}
-function copyRoomLink() {
-navigator.clipboard.writeText(currentRoomId);
-alert('تم نسخ معرّف الاجتماع: ' + currentRoomId);
-}
-function triggerScreenShare() {
-closeAllDrawers();
-if (!api) return;
-try { api.executeCommand('toggleShareScreen'); }
-catch (e) { alert('استخدم أيقونة مشاركة الشاشة من المتصفح.'); }
-}
-function shareDocumentFile() { document.getElementById('share-file-picker').click(); }
-function previewSharedFile(event) {
-const file = event.target.files [0];
-if (!file) return;
-closeAllDrawers();
-openAnnotate(true);
-const reader = new FileReader();
-reader.onload = function(e) {
-const img = new Image();
-img.onload = function() {
-ctx.drawImage(img, 20, 20, canvas.width - 40, canvas.height - 40);
-};
-img.src = e.target.result;
-};
-reader.readAsDataURL(file);
-}
-function shareWebsiteUrl() {
-const url = prompt('أدخل رابط الموقع لمشاركته في الدردشة:');
-if (url && api) {
-api.executeCommand('sendChatMessage', '🔗 رابط مشترك: ' + url);
-closeAllDrawers();
-}
-}
-const canvas = document.getElementById('wb-canvas'), ctx = canvas.getContext('2d');
-const laserDot = document.getElementById('laser-dot');
-let painting = false, penTool = 'pen', penColor = '#e53935', penWidth = 4, isWhiteboard = false;
-let strokes = [], currentStroke = [];
-function resizeCanvas() {
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight - 105;
-redrawStrokes();
-}
-window.addEventListener('resize', resizeCanvas);
-function openAnnotate(whiteBg) {
-closeAllDrawers();
-isWhiteboard = whiteBg;
-document.getElementById('annotate-layer').style.display = 'block';
-document.getElementById('annotate-layer').classList.toggle('whiteboard-bg', whiteBg);
-document.getElementById('btn-wb-bg').classList.toggle('active', whiteBg);
-document.getElementById('side-pen-toolbar').style.display = 'flex';
-resizeCanvas();
-}
-function closeAnnotate() {
-document.getElementById('annotate-layer').style.display = 'none';
-document.getElementById('side-pen-toolbar').style.display = 'none';
-document.getElementById('pen-style-popover').style.display = 'none';
-laserDot.style.display = 'none';
-}
-function toggleWhiteboardMode() {
-isWhiteboard = !isWhiteboard;
-document.getElementById('annotate-layer').classList.toggle('whiteboard-bg', isWhiteboard);
-document.getElementById('btn-wb-bg').classList.toggle('active', isWhiteboard);
-}
-function selectPenTool(tool) {
-penTool = tool;
-['tool-pen', 'tool-high', 'tool-spot', 'tool-eraser'].forEach(id => document.getElementById(id).classList.remove('active'));
-if (tool === 'pen') document.getElementById('tool-pen').classList.add('active');
-if (tool === 'highlighter') document.getElementById('tool-high').classList.add('active');
-if (tool === 'spotlight') document.getElementById('tool-spot').classList.add('active');
-if (tool === 'eraser') document.getElementById('tool-eraser').classList.add('active');
-laserDot.style.display = (tool === 'spotlight') ? 'block' : 'none';
-}
-function toggleStylePopover() {
-const pop = document.getElementById('pen-style-popover');
-pop.style.display = (pop.style.display === 'block') ? 'none' : 'block';
-}
-function setLineWidth(w, btn) {
-penWidth = w;
-document.querySelectorAll('.w-opt').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-}
-function setPenColor(color) {
-penColor = color;
-document.getElementById('active-color-dot').style.background = color;
-document.getElementById('pen-style-popover').style.display = 'none';
-if (penTool === 'eraser' || penTool === 'spotlight') selectPenTool('pen');
-}
-function getPos(e) {
-const rect = canvas.getBoundingClientRect();
-const clientX = e.touches ? e.touches [0].clientX : e.clientX;
-const clientY = e.touches ? e.touches [0].clientY : e.clientY;
-return { x: clientX - rect.left, y: clientY - rect.top };
-}
-function startDraw(e) {
-const pos = getPos(e);
-if (penTool === 'spotlight') {
-laserDot.style.display = 'block';
-laserDot.style.left = pos.x + 'px';
-laserDot.style.top = pos.y + 'px';
-return;
-}
-painting = true;
-currentStroke = { owner: 'me', tool: penTool, color: penColor, width: penWidth, points: [pos] };
-}
-function draw(e) {
-const pos = getPos(e);
-if (penTool === 'spotlight') {
-laserDot.style.left = pos.x + 'px';
-laserDot.style.top = pos.y + 'px';
-return;
-}
-if (!painting) return;
-e.preventDefault();
-currentStroke.points.push(pos);
-drawSegment(currentStroke);
-}
-function endDraw() {
-if (!painting) return;
-painting = false;
-strokes.push(currentStroke);
-if (api) {
-api.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ type: 'stroke', stroke: { ...currentStroke, owner: 'other' } }));
-}
-}
-function drawSegment(stroke) {
-if (stroke.points.length < 2) return;
-ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-if (stroke.tool === 'eraser') {
-ctx.globalCompositeOperation = 'destination-out';
-ctx.lineWidth = 26;
-ctx.globalAlpha = 1;
-} else if (stroke.tool === 'highlighter') {
-ctx.globalCompositeOperation = 'source-over';
-ctx.strokeStyle = stroke.color;
-ctx.lineWidth = stroke.width * 3;
-ctx.globalAlpha = 0.35;
-} else {
-ctx.globalCompositeOperation = 'source-over';
-ctx.strokeStyle = stroke.color;
-ctx.lineWidth = stroke.width;
-ctx.globalAlpha = 1;
-}
-ctx.beginPath();
-const pts = stroke.points;
-ctx.moveTo(pts[pts.length - 2].x, pts[pts.length - 2].y);
-ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
-ctx.stroke();
-ctx.globalAlpha = 1;
-}
-function redrawStrokes() {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-strokes.forEach(stroke => {
-ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-if (stroke.tool === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 26; ctx.globalAlpha = 1; }
-else if (stroke.tool === 'highlighter') { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = stroke.color; ctx.lineWidth = stroke.width * 3; ctx.globalAlpha = 0.35; }
-else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = stroke.color; ctx.lineWidth = stroke.width; ctx.globalAlpha = 1; }
-ctx.beginPath();
-stroke.points.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
-ctx.stroke();
-ctx.globalAlpha = 1;
-});
-}
-function undoStroke() { strokes.pop(); redrawStrokes(); }
-function clearMyDrawings() { strokes = strokes.filter(s => s.owner !== 'me'); redrawStrokes(); }
-function clearOthersDrawings() { strokes = strokes.filter(s => s.owner !== 'other'); redrawStrokes(); }
-function clearAllBoard() {
-strokes = []; redrawStrokes();
-if (api) api.executeCommand('sendEndpointTextMessage', '', JSON.stringify({ type: 'clearAll' }));
-}
-canvas.addEventListener('mousedown', startDraw);
-canvas.addEventListener('mousemove', draw);
-canvas.addEventListener('mouseup', endDraw);
-canvas.addEventListener('touchstart', startDraw, { passive: false });
-canvas.addEventListener('touchmove', draw, { passive: false });
-canvas.addEventListener('touchend', endDraw);
-function leaveMeeting() {
-    if (api) api.dispose();
-    document.getElementById('meeting-screen').classList.remove('pip-mode');
-    closeAnnotate();
-    closeAllDrawers();
-    if (currentUser && currentUser.name) enterMainApp();
-    else showPage('welcome-screen');
-}
-
+    <!-- ربط ملف البرمجة المنفصل -->
+    <script src="app.js"></script>
+</body>
+</html>
